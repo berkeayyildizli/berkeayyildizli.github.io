@@ -27,7 +27,8 @@ function shape(draw,N){const c=mk(W,H),k=c.getContext('2d',{willReadFrequently:t
  const g=Math.max(3,Math.sqrt(n*4/N)),r=rng(5),o=[];for(let Y=g/2,j=0;Y<h;Y+=g*.8,j++)for(let X=j%2?g*.625:0;X<w;X+=g*1.25)if(d[((Y|0)*w+(X|0))*4+3]>128)o.push([X+(r()-.5)*g*.34,Y+(r()-.5)*g*.3]);
  for(let i=o.length-1;i>0;i--){const j=r()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}o.g=g;return o}
 
-function layout(){W=stage.clientWidth;H=stage.clientHeight;R=Math.min(2,devicePixelRatio||1);nr=W<760;cv.width=W*R;cv.height=H*R;U=cl(Math.min(W/1250,H/760),.52,1.25);HZ=Math.round(H*(nr?.865:.85));
+function layout(){W=stage.clientWidth;H=stage.clientHeight;/* sharp on retina, but never more than about 7 million pixels a frame */
+ R=Math.max(1,Math.min(2,devicePixelRatio||1,Math.sqrt(7e6/(W*H))));nr=W<760;cv.width=W*R;cv.height=H*R;U=cl(Math.min(W/1250,H/760),.52,1.25);HZ=Math.round(H*(nr?.865:.85));
  const N=nr?1000:1750;let bottom,edge,mid;
  A=shape(k=>{k.textAlign='center';k.font='900 100px Gabarito';const w=k.measureText('Ayyıldızlı').width,b=k.measureText('Berke').width,f=Math.min(W*(nr?.92:.86)/w*100,H*.265),y=H*(nr?.25:.285);k.font=`900 ${f}px Gabarito`;k.fillText('Berke',W/2,y);k.fillText('Ayyıldızlı',W/2,y+f*.92);bottom=y+f*1.16;edge=W/2+b*f/200;mid=y-f*.46},N);
  role.style.top=bottom+H*.008+'px';A.bottom=bottom+H*.008+38;
@@ -101,9 +102,9 @@ let tmp;
 function hilal(k,r,tilt){const d=r*.44,q=r*.8,a=Math.acos((d*d+r*r-q*q)/(2*d*r)),b=Math.atan2(r*sin(a),r*cos(a)-d);k.save();k.rotate(tilt);k.beginPath();k.arc(0,0,r,a,2*PI-a);k.arc(d,0,q,-b,b,true);k.closePath();k.restore()}
 function sky(off,p){const night=D>=.5,u=night?(1-D)*2:D*2,[X,Y]=path(u),r=mix(orb.r,orb.re,ss(.25,1,u))*(night?1.16:1),e=(calm?1:ss(1.6,2.8,T))*cl(1.25-p*4),warm=ss(.3,1,u),col=mc(night?[255,255,255]:[255,241,192],night?[255,224,196]:[255,214,150],warm);
  Object.assign(orb,{x:X,y:Y,u,night,cr:r});if(e<=0)return;const Q=Math.ceil(r*4.2),q=Q*2*R;if(!tmp||tmp.width!==q){tmp=mk(q,q)}const k=tmp.getContext('2d');k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation='source-over';k.globalAlpha=1;k.clearRect(0,0,q,q);k.setTransform(R,0,0,R,Q*R,Q*R);k.fillStyle=k.strokeStyle=rgb(col);
- const hot=drag||orb.hover?1:0;orb.h=mix(orb.h||0,hot,.12);orb.t=(orb.t||0)+(calm?0:.0165*(.055+.09*orb.h));for(let i=0;i<4;i++){const v=(orb.t+i/4)%1,rr=r*(1.45+v*1.95);k.globalAlpha=.66*(1-v)*Math.min(1,v*7)*(1-ss(.86,.99,u));k.lineWidth=(1.8-v*.8)*Math.max(.8,U);k.beginPath();k.arc(0,0,rr,0,7);k.stroke()}
+ const hot=drag||orb.hover?1:0;orb.h=mix(orb.h||0,hot,1-Math.exp(-step*15));orb.t=(orb.t||0)+(calm?0:step*2*(.055+.09*orb.h));for(let i=0;i<4;i++){const v=(orb.t+i/4)%1,rr=r*(1.45+v*1.95);k.globalAlpha=.66*(1-v)*Math.min(1,v*7)*(1-ss(.86,.99,u));k.lineWidth=(1.8-v*.8)*Math.max(.8,U);k.beginPath();k.arc(0,0,rr,0,7);k.stroke()}
  k.globalAlpha=1;if(night)hilal(k,r,-.42);else{k.beginPath();k.arc(0,0,r*(1+.06*orb.h),0,7)}k.fill();
- k.globalCompositeOperation='destination-out';k.setTransform(1,0,0,1,0,0);k.drawImage(city.mask,Math.round((Q-X)*R),Math.round((Q-Y-off*0)*R));k.fillRect(0,(HZ-Y+Q)*R,q,q);
+ k.globalCompositeOperation='destination-out';k.setTransform(1,0,0,1,0,0);if(Y+Q>HZ-110*U)k.drawImage(city.mask,Math.round((Q-X)*R),Math.round((Q-Y)*R));k.fillRect(0,(HZ-Y+Q)*R,q,q);
  x.globalAlpha=e;x.drawImage(tmp,X-Q,Y-Q+off*ss(.3,1,u),Q*2,Q*2);x.globalAlpha=1}
 
 const wave=X=>sin(X*.012+T*.8)*1.9*U;
@@ -141,17 +142,21 @@ function frame(dt,p){
  x.setTransform(R,0,0,R,0,0);const off=p*H*.45;world(off,p);fly(dt,cl((T-1.2)/1.4)*cl(1-p*3),off);
  orbB.style.transform=`translate(${orb.x}px,${Math.min(orb.y,HZ)+off*ss(.3,1,orb.u)}px)`;orbB.style.visibility=p>.25||(tw&&!drag)?'hidden':'visible';
  const roomy=W-orb.x-orb.cr*3.8>150;hint.classList.toggle('on',roomy&&p<.05&&!tw&&!drag&&T>5&&(!used||orb.hover));hint.style.transform=`translate(${orb.x+orb.cr*3.95}px,${orb.y-12}px)`;
- const vx=(m.x-m.px)/dt;m.px=m.x;m.py=m.y;m.vx=mix(m.vx,m.on?vx:0,.35);
+ const vx=(m.x-m.px)/dt;m.px=m.x;m.py=m.y;m.vx=mix(m.vx,m.on?vx:0,1-Math.exp(-dt*30));
  const want=p>.32;if(want!==sw){sw=want;t0=T}const since=T-t0,Q=A,N=P.length,u=cl(W/1100+.3,.6,1.2),ratio=want?(nr?.86:.84):1,rr=60*u,gust=(T%7.5-3.5)/2.2*W,Lx=W*(.5+.4*sin(T*1.55-1.5)),Ly=H*(.42+.24*sin(T*2.6+2.3)),live=m.on&&T>2&&!calm&&!drag&&!orb.hover;
- for(let i=0;i<N;i++){const o=P[i],t=want?gather(i,o):Q[i%Q.length];let ax=0,ay=0,spring=1;
+ /* move in steps of at most 17 ms, so the flock flies the same at 30, 60 or 120 frames a second */
+ const steps=Math.ceil(dt/.0175),h=dt/steps,zk=1-Math.exp(-dt*15);
+ for(let i=0;i<N;i++){const o=P[i],t=want?gather(i,o):Q[i%Q.length];let v=0;
+  for(let s=0;s<steps;s++){let ax=0,ay=0,spring=1;
   if(T<1.7+o.r*1.2&&!calm){const a=o.q*6.283+T*1.4,r=(50+o.r*230)*u;ax=(Lx+cos(a)*r*1.5-o.x)*7-o.vx*2.6;ay=(Ly+sin(a*1.3)*r*.66-o.y)*7-o.vy*2.6;o.k=1}
   else if(since<.25+o.r*.75&&!calm){const a=o.q*6.283+T*3;ax=(W*.5+cos(a)*W*.3-o.x)*5-o.vx*1.8;ay=(H*.42+sin(a*1.2)*H*.26-o.y)*5-o.vy*1.8}
-  else{const dx=o.x-m.x,dy=o.y-m.y,d=Math.hypot(dx,dy)||1;o.k=Math.min(1,o.k+dt*.9);o.cool-=dt;
-   if(o.free>0){o.free-=dt;const a=T*3.1+o.q*40;ax=o.lx*150+cos(a)*520-o.vx*1.5;ay=-190+sin(a*1.3)*420-o.vy*1.5;spring=0;if(o.free<=0)o.k=.04}
+  else{const dx=o.x-m.x,dy=o.y-m.y,d=Math.hypot(dx,dy)||1;o.k=Math.min(1,o.k+h*.9);o.cool-=h;
+   if(o.free>0){o.free-=h;const a=T*3.1+o.q*40;ax=o.lx*150+cos(a)*520-o.vx*1.5;ay=-190+sin(a*1.3)*420-o.vy*1.5;spring=0;if(o.free<=0)o.k=.04}
    else if(live&&d<rr&&o.cool<=0){o.free=.45+o.r*.85;o.cool=o.free+.7;o.lx=dx/d;o.vx+=dx/d*(150+o.q*170)+m.vx*.12;o.vy+=-170-o.r*190+dy/d*70;spring=0}
    if(spring){const ks=34*o.k*o.k,kd=mix(2.4,8.6,o.k),wx=calm?0:sin(T*1.3+o.y*.02)*1.3,wy=calm?0:cos(T*1.1+o.x*.015)*1.7;ax+=(t[0]-o.x+wx)*ks-o.vx*kd;ay+=(t[1]-o.y+wy)*ks-o.vy*kd;if(!calm&&T>5&&p<.1){const e=(o.x-gust-(o.y-H*.4)*.4)/70;if(e>-2&&e<2){const f=Math.exp(-e*e);ax+=f*600*(o.r-.1);ay-=f*1700*o.q}}}}
-  o.vx+=ax*dt;o.vy+=ay*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;const v=Math.hypot(o.vx,o.vy);if(calm)o.f=2;else o.f+=dt*(FR*(.55+o.r*.5)+Math.min(v,500)*.055);
-  const sit=1-cl(v/160),rot=(v>14?cl(o.vy/(v+60),-1,1)*.75*(o.vx<0?-1:1):0)+(o.t+.12*sin(T*.9+o.q*20))*sit;if(!want)o.z=1;o.zz=mix(o.zz??1,o.z,.12);if(o.zz<.06)continue;put(atlas,o.x,o.y,o.f,rot,o.zz*o.s*mix(1,ratio,cl(since*1.2))*(1+Math.min(v,600)/1300))}
+  o.vx+=ax*h;o.vy+=ay*h;o.x+=o.vx*h;o.y+=o.vy*h;v=Math.hypot(o.vx,o.vy)}
+  if(calm)o.f=2;else o.f+=dt*(FR*(.55+o.r*.5)+Math.min(v,500)*.055);
+  const sit=1-cl(v/160),rot=(v>14?cl(o.vy/(v+60),-1,1)*.75*(o.vx<0?-1:1):0)+(o.t+.12*sin(T*.9+o.q*20))*sit;if(!want)o.z=1;o.zz=mix(o.zz??1,o.z,zk);if(o.zz<.06)continue;put(atlas,o.x,o.y,o.f,rot,o.zz*o.s*mix(1,ratio,cl(since*1.2))*(1+Math.min(v,600)/1300))}
  x.setTransform(R,0,0,R,0,0);
  const a=cl((p-.5)*2.6);inn.style.opacity=a;inn.classList.toggle('off',a<.5);role.style.opacity=Math.min(cl(1.25-p*4),calm?1:cl((T-2.2)*1.5))}
 
@@ -170,8 +175,8 @@ orbB.addEventListener('click',e=>{if(e.detail===0&&!tw)turn(D>=.5?0:1)});orbB.ad
 skyB.forEach(b=>b.addEventListener('click',()=>{if(!tw)turn(D>=.5?0:1)}));
 const mv=e=>{const b=stage.getBoundingClientRect();m.x=e.clientX-b.left;m.y=e.clientY-b.top;if(!m.on){m.px=m.x;m.py=m.y}m.on=true};stage.addEventListener('pointermove',mv);stage.addEventListener('pointerdown',mv);
 stage.addEventListener('pointerleave',()=>m.on=false);addEventListener('pointerup',e=>{if(e.pointerType!='mouse')m.on=false});addEventListener('pointercancel',()=>m.on=false);
-let lw,lh;addEventListener('resize',()=>{if(!W)return;if(innerWidth!=lw||Math.abs(innerHeight-lh)>90){lw=innerWidth;lh=innerHeight;const h=orb.hover;start(T<3);orb.hover=h}});
-function tick(n){const dt=Math.min(.033,Math.max(.004,(n-last)/1000||.016));last=n;T+=dt;frame(dt,cl(scrollY/(H*.95)));if(scrollY<H*2.02)requestAnimationFrame(tick);else awake=false}
+let lw,lh,step=.016;addEventListener('resize',()=>{if(!W)return;if(innerWidth!=lw||Math.abs(innerHeight-lh)>90){lw=innerWidth;lh=innerHeight;const h=orb.hover;start(T<3);orb.hover=h}});
+function tick(n){const dt=step=Math.min(.1,Math.max(.004,(n-last)/1000||.016));last=n;T+=dt;frame(dt,cl(scrollY/(H*.95)));if(scrollY<H*2.02)requestAnimationFrame(tick);else awake=false}
 /* stop drawing when the landing is off screen, resume when it returns */
 addEventListener('scroll',()=>{if(!awake&&scrollY<H*2){awake=true;last=performance.now();requestAnimationFrame(tick)}},{passive:true});
 document.fonts.load('900 20px Gabarito','Berkı').finally(()=>{lw=innerWidth;lh=innerHeight;label();start();requestAnimationFrame(tick)});
