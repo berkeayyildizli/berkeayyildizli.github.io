@@ -20,6 +20,7 @@
 <link rel="preload" href="assets/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js')</script>
+<script src="js/lang.js" defer></script>
 <script src="js/scene.js" defer></script>
 <script src="js/page.js" defer></script>
 <script type="application/ld+json">
@@ -27,17 +28,21 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to work</a>
+<a data-t="skip" class="skip" href="#work">Skip to work</a>
 
 <header class="top">
   <a class="name" href="#top" tabindex="-1">Berke Ayyıldızlı</a>
   <nav aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#work">Work</a>
-    <a href="#research">Research</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <a data-t="nav.about" href="#about">About</a>
+    <a data-t="nav.work" href="#work">Work</a>
+    <a data-t="nav.research" href="#research">Research</a>
+    <a data-t="nav.projects" href="#projects">Projects</a>
+    <a data-t="nav.contact" href="#contact">Contact</a>
   </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="tr" lang="tr" aria-label="Türkçe" aria-pressed="false">TR</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  </div>
   <button class="sky-toggle" type="button" data-sky-toggle></button>
 </header>
 
@@ -47,127 +52,128 @@
   <div class="stage">
     <canvas aria-hidden="true"></canvas>
     <h1 class="title">Berke Ayyıldızlı</h1>
-    <p class="role">Software engineer and AI researcher in Istanbul</p>
+    <p class="role" data-t="role"><span>Software engineer and</span> <span>AI researcher in Istanbul</span></p>
     <button id="orb" type="button"></button>
     <span class="hint" aria-hidden="true"></span>
     <section class="about" aria-label="About">
-      <p class="lead">I’m a full-stack engineer at Vodafone and a master’s student at Koç University.</p>
-      <p>After I graduated from Sabancı University, I joined Vodafone to work on the digital acquisition web channel, where people become customers online. I also research federated learning for finance at the KUIS AI Center: how banks can train a model together without sharing their customers’ data.</p>
-      <p>I like the place where the two meet: products people use every day, and models that learn from them.</p>
-      <p class="actions"><a class="btn" href="assets/berke-ayyildizli-cv.pdf">Download CV</a><a class="btn line" href="mailto:berkeayyildizli32@gmail.com">Email me</a></p>
+      <p data-t="about.lead" class="lead">I’m a full-stack engineer at Vodafone and a master’s student at Koç University.</p>
+      <p data-t="about.1">After I graduated from Sabancı University, I joined Vodafone. I started on the backend of its mobile app, and now I work on the digital acquisition web channel, where people become customers online. I also research federated learning for finance at the KUIS AI Center: how banks can train a model together without sharing their customers’ data.</p>
+      <p data-t="about.2">I like the place where the two meet: products people use every day, and models that learn from them.</p>
+      <p class="actions"><a data-t="cv" class="btn" href="assets/berke-ayyildizli-cv.pdf">Download CV</a><a data-t="mail" class="btn line" href="mailto:berkeayyildizli32@gmail.com">Email me</a></p>
     </section>
+    <p class="meaning" data-only="en">Ayyıldızlı is Turkish for “with the moon and the star”</p>
   </div>
 </div>
 
 <main>
   <section class="part jobs" id="work">
-    <h2>Work</h2>
+    <h2 data-t="work">Work</h2>
     <div class="body timeline">
       <svg class="guide" viewBox="0 0 48 30" aria-hidden="true"><g><path d="M24 19C19 9 11 6 2 12c8-1 14 3 22 13z"/><path d="M24 19c5-10 13-13 22-7-8-1-14 3-22 13z"/></g></svg>
       <article class="stop now">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M14 12h92v62H14zM14 27h92"/><path pathLength="1" d="M22 19.500h.1M30 19.500h.1M38 19.500h.1M26 38h30M26 47h22M26 60h26"/><path pathLength="1" d="M70 40l24 10-10 4 7 11-6 4-7-11-8 7z"/></svg>
-        <p class="when">July 2025 to present</p>
+        <p data-t="vf.when" class="when">July 2025 to present</p>
         <h3>Vodafone</h3>
-        <p class="pos">Full-stack Software Engineer</p>
-        <p class="what">I work on the digital acquisition web channel, where people become Vodafone customers online. I build features across the web pages and the Java and Spring microservices behind them, take part in Java and Spring upgrades, and present technical work to engineering leaders and senior stakeholders.</p>
+        <p data-t="vf.pos" class="pos">Full-stack Software Engineer</p>
+        <p data-t="vf.what" class="what">I work on the digital acquisition web channel, where people become Vodafone customers online, and contribute to the steps for moving a number to Vodafone and getting the SIM card delivered. Before that I developed Java and Spring microservices behind the Vodafone Yanımda mobile app, supported Java and Spring upgrades, and presented technical work to engineering leads and senior stakeholders.</p>
       </article>
       <article class="stop">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M12 12h96v54H12zM36 82l8-16M84 82l-8-16"/><path pathLength="1" d="M48 26h14a13 13 0 0 1 0 26H48z"/><path pathLength="1" d="M32 33h16M32 45h16M75 39h14"/></svg>
-        <p class="when">September 2024 to January 2025</p>
-        <h3>Sabancı University</h3>
-        <p class="pos">Learning Assistant</p>
-        <p class="what">I supported students of CS303, the digital logic course, with weekly office hours, biweekly labs, review sessions and exam grading.</p>
+        <p data-t="su.when" class="when">October 2024 to January 2025</p>
+        <h3 data-t="su.name">Sabancı University</h3>
+        <p data-t="su.pos" class="pos">Learning Assistant</p>
+        <p data-t="su.what" class="what">I supported students of CS303, the digital logic course, with weekly office hours, biweekly labs, review sessions and exam grading.</p>
       </article>
       <article class="stop">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M46 24h28a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H46a8 8 0 0 1-8-8V32a8 8 0 0 1 8-8z"/><path pathLength="1" d="M47 24l3-18h20l3 18M47 66l3 18h20l3-18M82 40h4v9h-4"/><path pathLength="1" d="M46 47h7l4-10 6 17 4-7h7"/></svg>
-        <p class="when">July to September 2024</p>
+        <p data-t="tf.when" class="when">July to September 2024</p>
         <h3>Tofaş</h3>
-        <p class="pos">IT Intern</p>
-        <p class="what">I developed Connected Operator, an app for Android smartwatches, backed by Java, Spring and Oracle DB.</p>
+        <p data-t="tf.pos" class="pos">IT Intern</p>
+        <p data-t="tf.what" class="what">I developed Connected Operator, an app for Android smartwatches, backed by Java, Spring and Oracle DB.</p>
       </article>
       <article class="stop">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M22 10h76a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H56L38 82V66H22a8 8 0 0 1-8-8V18a8 8 0 0 1 8-8z"/><path pathLength="1" d="M30 52l16-14 12 8 26-24"/><path pathLength="1" d="M73 21l12 0 0 12"/></svg>
-        <p class="when">June to July 2024</p>
+        <p data-t="it.when" class="when">June to July 2024</p>
         <h3>Intertech</h3>
-        <p class="pos">Software Engineer Intern</p>
-        <p class="what">I built an AI investment assistant with Azure AI Studio, Python and React.</p>
+        <p data-t="it.pos" class="pos">Software Engineer Intern</p>
+        <p data-t="it.what" class="what">As part of a team, I built an AI investment assistant with Azure AI Studio, Python and React.</p>
       </article>
     </div>
   </section>
 
   <section class="part" id="education">
-    <h2>Education</h2>
+    <h2 data-t="edu">Education</h2>
     <div class="body">
       <article class="job">
-        <h3>Koç University</h3>
-        <p class="meta">M.Sc. in Computer Science and Engineering<br>September 2025 to June 2027</p>
-        <p>GPA 3.65. Research on machine learning and federated learning for finance.</p>
+        <h3 data-t="ku.name">Koç University</h3>
+        <p data-t="ku.meta" class="meta">M.Sc. in Computer Science and Engineering<br>September 2025 to June 2027</p>
+        <p data-t="ku.text">GPA 3.65. Research on machine learning and federated learning for finance.</p>
       </article>
       <article class="job">
-        <h3>Sabancı University</h3>
-        <p class="meta">B.S. in Computer Science and Engineering<br>September 2021 to June 2025</p>
-        <p>GPA 3.14, graduated as an Honor Student. Minor in Decision and Behaviour, with courses in psychology, organizational behavior and conflict resolution.</p>
+        <h3 data-t="sb.name">Sabancı University</h3>
+        <p data-t="sb.meta" class="meta">B.S. in Computer Science and Engineering<br>September 2021 to June 2025</p>
+        <p data-t="sb.text">GPA 3.14, graduated as an Honor Student. Minor in Decision and Behaviour, with courses in psychology, organizational behavior and conflict resolution.</p>
       </article>
       <dl class="skills">
-        <div><dt>Languages</dt><dd>Java, Python, R, C++, Verilog</dd></div>
-        <div><dt>Frameworks and tools</dt><dd>Spring Boot, TensorFlow, Scikit-learn, XGBoost, Flask, React, Android Studio, Git, Google Cloud, AWS</dd></div>
-        <div><dt>Databases</dt><dd>PostgreSQL, MongoDB, MySQL, Oracle</dd></div>
+        <div><dt data-t="sk.1">Languages</dt><dd>Java, Python, R, C++, Verilog</dd></div>
+        <div><dt data-t="sk.2">Frameworks and tools</dt><dd>Spring Boot, TensorFlow, Scikit-learn, XGBoost, Flask, React, Android Studio, Git, Google Cloud, AWS</dd></div>
+        <div><dt data-t="sk.3">Databases</dt><dd>PostgreSQL, MongoDB, MySQL, Oracle</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="part" id="research">
-    <h2>Research</h2>
+    <h2 data-t="res">Research</h2>
     <div class="body">
       <article class="study">
         <svg class="ink" viewBox="0 0 260 150" aria-hidden="true"><path pathLength="1" d="M12 142V98h46v44zM8 98l27-16 27 16zM22 106v28M35 106v28M48 106v28"/><path pathLength="1" d="M107 142V98h46v44zM103 98l27-16 27 16zM117 106v28M130 106v28M143 106v28"/><path pathLength="1" d="M202 142V98h46v44zM198 98l27-16 27 16zM212 106v28M225 106v28M238 106v28"/><path pathLength="1" d="M35 80C35 46 70 28 106 28M130 80V50M225 80c0-34-35-52-71-52"/><path pathLength="1" d="M108 28a22 22 0 1 0 44 0 22 22 0 1 0-44 0zM119 28h22M130 17v22"/></svg>
         <div>
-          <h3>Federated learning for finance</h3>
-          <p>My master’s research is on fraud detection and credit scoring. In federated learning each institution keeps its own data, and only model updates leave the building. I work with KKB and the KUIS AI Center on privacy-preserving AI for finance.</p>
+          <h3 data-t="fl.name">Federated learning for finance</h3>
+          <p data-t="fl.text">My master’s research is on fraud detection and credit scoring. In federated learning each institution keeps its own data, and only model updates leave the building. I work with KKB and the KUIS AI Center on privacy-preserving AI for finance.</p>
         </div>
       </article>
       <article class="study">
         <svg class="ink" viewBox="0 0 260 150" aria-hidden="true"><path pathLength="1" d="M20 142h220M44 142v-14h172v14M44 128v-14h172v14M44 114v-14h112"/><path pathLength="1" d="M144 8h28v34l-9 18h-10l-9-18zM144 30h28"/><path pathLength="1" d="M158 60v28M146 100c0-8 5-13 12-13s12 5 12 13"/><path pathLength="1" d="M80 121a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0zM72 121a12.500 12.500 0 1 0 25 0 12.500 12.500 0 1 0-25 0z"/><path pathLength="1" d="M178 78l12-8M180 92l15 0M138 78l-12-8M136 92h-15"/></svg>
         <div>
-          <h3>Finding defects in 3D-printed metal</h3>
-          <p>Metal parts printed with a laser can hide small pores. In my graduation project we used thermal images of the process to find them, on 1,564 frames of which about 4.5% showed a defect. Of the models we compared, Random Forest did best, with an F1 score of 0.89.</p>
-          <p class="cite"><cite>Anomaly Detection in Directed Energy Deposition: A Comparative Study of Supervised and Unsupervised Machine Learning Algorithms.</cite> Berke Ayyıldızlı, Beyza Balota, Kerem Tatari, Shawqi Mohammed Farea and Mustafa Unel. Proceedings of ICINCO 2025, vol. 2, pp. 503–510.</p>
-          <p class="links"><a href="https://doi.org/10.5220/0013729800003982">Read the paper</a><a href="https://github.com/berkeayyildizli/ENS_Graduation_Project">See the code</a></p>
+          <h3 data-t="de.name">Finding defects in 3D-printed metal</h3>
+          <p data-t="de.text">Metal parts printed with a laser can hide small pores. In my graduation project we used thermal images of the process to find them, on 1,564 frames of which about 4.5% showed a defect. Of the models we compared, Random Forest did best, with an F1 score of 0.89.</p>
+          <p class="cite" lang="en"><cite>Anomaly Detection in Directed Energy Deposition: A Comparative Study of Supervised and Unsupervised Machine Learning Algorithms.</cite> Berke Ayyıldızlı, Beyza Balota, Kerem Tatari, Shawqi Mohammed Farea and Mustafa Unel. Proceedings of ICINCO 2025, vol. 2, pp. 503–510.</p>
+          <p class="links"><a data-t="de.paper" href="https://doi.org/10.5220/0013729800003982">Read the paper</a><a data-t="de.code" href="https://github.com/berkeayyildizli/ENS_Graduation_Project">See the code</a></p>
         </div>
       </article>
     </div>
   </section>
 
   <section class="part wide" id="projects">
-    <h2>Projects</h2>
+    <h2 data-t="pro">Projects</h2>
     <ul class="projects">
       <li><a href="https://github.com/berkeayyildizli/Melange_E-Commerce_Project_CS308">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M34 30h52l6 52H28zM46 40V24a14 14 0 0 1 28 0v16"/><path pathLength="1" d="M50 58c4 8 16 8 20 0"/></svg>
         <h3>Mélange</h3>
-        <p>An online clothing shop built by a team of six. I was the Scrum Master, and planned sprints and coordinated delivery.</p>
+        <p data-t="p1">An online clothing shop built by a team of six. I was the Scrum Master, and planned sprints and coordinated delivery.</p>
         <p class="tech">Flask, React, PostgreSQL, Google Cloud</p></a></li>
       <li><a href="https://github.com/berkeayyildizli/CS303-Term-Project-DigiHockey">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M26 14h68a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14V28a14 14 0 0 1 14-14z"/><path pathLength="1" d="M60 14v62M47 45a13 13 0 1 0 26 0 13 13 0 1 0-26 0z"/><path pathLength="1" d="M24 36v18M96 30v18M80 58a3 3 0 1 0 6 0 3 3 0 1 0-6 0z"/></svg>
         <h3>DigiHockey</h3>
-        <p>A digital ice hockey game that runs on an FPGA board, written at the hardware level.</p>
+        <p data-t="p2">A digital ice hockey game that runs on an FPGA board, written at the hardware level.</p>
         <p class="tech">Verilog, Nexys A7</p></a></li>
       <li><a href="https://github.com/berkeayyildizli/CS436_Cloud_Computing_Term_Project">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M34 52a16 16 0 0 1 2-32 22 22 0 0 1 42-3 18 18 0 0 1 6 35z"/><path pathLength="1" d="M46 78h-6a7 7 0 0 1 0-14h12M74 64h6a7 7 0 0 1 0 14H68M52 71h16"/></svg>
-        <h3>URL shortener</h3>
-        <p>Short links on Google Cloud, made by a team of three: a redirect API on Kubernetes and a cloud function that creates the links.</p>
+        <h3 data-t="p3n">URL shortener</h3>
+        <p data-t="p3">Short links on Google Cloud, made by a team of three: a redirect API on Kubernetes and a cloud function that creates the links.</p>
         <p class="tech">Flask, Kubernetes, Cloud Functions, PostgreSQL</p></a></li>
       <li><a href="https://github.com/berkeayyildizli/CashSwing-Currency-Converter-App-Backend">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M16 45a20 20 0 1 0 40 0 20 20 0 1 0-40 0zM64 45a20 20 0 1 0 40 0 20 20 0 1 0-40 0z"/><path pathLength="1" d="M40 12c14-6 28-6 40 2M80 14l-1-9M80 14l-9 1M80 78c-14 6-28 6-40-2M40 76l1 9M40 76l9-1"/><path pathLength="1" d="M42 39c-3-4-12-4-12 6s9 10 12 6M27 45h10M80 34v22M75 45l12-6M75 51l12-6"/></svg>
         <h3>Cash Swing</h3>
-        <p>An Android currency converter with its own backend, built by a team of four.</p>
+        <p data-t="p4">An Android currency converter with its own backend, built by a team of four.</p>
         <p class="tech">Android, Java, Spring, MongoDB</p></a></li>
       <li><a href="https://github.com/berkeayyildizli/CS412-Term-Project">
         <svg class="ink" viewBox="0 0 120 90" aria-hidden="true"><path pathLength="1" d="M42 48a18 22 0 0 1 36 0v8a18 22 0 0 1-36 0zM60 28v48M42 50h36"/><path pathLength="1" d="M50 29a10 9 0 0 1 20 0M52 20l-6-9M68 20l6-9"/><path pathLength="1" d="M42 44l-14-8M40 54H24M43 64l-14 9M78 44l14-8M80 54h16M77 64l14 9"/></svg>
-        <h3>Bug severity prediction</h3>
-        <p>Predicts how serious a bug is from its written description. I worked on the models in a team of five.</p>
+        <h3 data-t="p5n">Bug severity prediction</h3>
+        <p data-t="p5">Predicts how serious a bug is from its written description. I worked on the models in a team of five.</p>
         <p class="tech">Python, XGBoost, TF-IDF</p></a></li>
     </ul>
-    <p class="more"><a href="https://github.com/berkeayyildizli?tab=repositories">All repositories on GitHub</a></p>
+    <p class="more"><a data-t="more" href="https://github.com/berkeayyildizli?tab=repositories">All repositories on GitHub</a></p>
   </section>
 </main>
 
@@ -183,11 +189,11 @@
   </g>
   <path class="no" d="M-62 26q8-10 15-1 7-9 15 1M-24 2q6-8 12-1 6-7 12 1M-96 52q6-8 12-1 6-7 12 1"/></svg>
   <div class="inner">
-    <h2>Contact</h2>
+    <h2 data-t="con">Contact</h2>
     <div>
-      <p>Write to me about work, research, or anything here.</p>
+      <p data-t="con.text">Write to me about work, research, or anything here.</p>
       <p class="mail"><a href="mailto:berkeayyildizli32@gmail.com">berkeayyildizli32@gmail.com</a></p>
-      <p class="links"><a href="https://www.linkedin.com/in/berkeayyildizli">LinkedIn</a><a href="https://github.com/berkeayyildizli">GitHub</a><a href="assets/berke-ayyildizli-cv.pdf">Download CV</a><a href="#top">Back to the gulls</a></p>
+      <p class="links"><a href="https://www.linkedin.com/in/berkeayyildizli">LinkedIn</a><a href="https://github.com/berkeayyildizli">GitHub</a><a data-t="cv" href="assets/berke-ayyildizli-cv.pdf">Download CV</a><a data-t="back" href="#top">Back to the gulls</a></p>
     </div>
   </div>
 </footer>

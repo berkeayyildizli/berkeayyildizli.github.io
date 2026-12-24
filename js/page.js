@@ -49,6 +49,7 @@
   }
   addEventListener('scroll', drawLine, { passive: true });
   addEventListener('resize', drawLine);
+  addEventListener('langchange', drawLine);
   drawLine();
 
   const drawings = document.querySelectorAll('.ink:not(.stop .ink)');
